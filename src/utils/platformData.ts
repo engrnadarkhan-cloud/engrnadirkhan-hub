@@ -26,6 +26,8 @@ export interface ServiceItem {
 export interface InquiryFormInput {
   name: string;
   email: string;
+  whatsapp?: string;
+  phone?: string;
   message: string;
 }
 
@@ -65,6 +67,7 @@ export const PORTFOLIO_CONTROLS_IMAGE_PATH =
 export const PORTFOLIO_BLUEPRINT_IMAGE_PATH =
   '/src/assets/images/bento_structural_blueprint_1797159672572.jpg';
 export const INTERACTIVE_PORTFOLIO_URL = 'https://nadar-khan-portfolio.vercel.app';
+export const CONTACT_EMAIL = 'ce16.nadarkhan@gmail.com';
 
 export const HERO_CREDENTIALS = [
   { label: 'PEC Registered', value: 'Civil Engineer', tone: 'emerald' },
@@ -184,8 +187,18 @@ export function validateInquiryForm(
     errors.email = 'Enter a valid email.';
   }
 
+  const whatsapp = (input.whatsapp ?? '').trim();
+  if (whatsapp.length > 0 && whatsapp.replace(/\D/g, '').length < 7) {
+    errors.whatsapp = 'Enter a valid WhatsApp number.';
+  }
+
+  const phone = (input.phone ?? '').trim();
+  if (phone.length > 0 && phone.replace(/\D/g, '').length < 7) {
+    errors.phone = 'Enter a valid phone number.';
+  }
+
   if (input.message.trim().length < 5) {
-    errors.message = 'Add a brief project note.';
+    errors.message = 'Add your query or message.';
   }
 
   return {
@@ -224,6 +237,8 @@ export function createInquiryRecord(
   return {
     name: input.name.trim(),
     email: input.email.trim(),
+    whatsapp: (input.whatsapp ?? '').trim(),
+    phone: (input.phone ?? '').trim(),
     message: input.message.trim(),
     referenceId: `ENK-${year}-${suffix}`,
     submittedAt: now.toISOString(),
