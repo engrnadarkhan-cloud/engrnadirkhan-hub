@@ -1,13 +1,10 @@
 import { useState } from 'react';
-import { LogOut, Menu, UserCheck, X } from 'lucide-react';
-import { AuthMode, DemoUser, NavSectionId } from '../utils/platformData';
+import { Menu, X } from 'lucide-react';
+import { NavSectionId } from '../utils/platformData';
 
 interface NavbarProps {
   activeSection: NavSectionId;
-  currentUser: DemoUser | null;
   onNavigate: (section: NavSectionId) => void;
-  onOpenAuth: (mode: AuthMode) => void;
-  onSignOut: () => void;
 }
 
 const NAV_TABS: { id: NavSectionId; label: string; href: string }[] = [
@@ -111,17 +108,14 @@ export function ArchitecturalMonogram({ className = 'w-[112px]' }: { className?:
 
 export default function Navbar({
   activeSection,
-  currentUser,
   onNavigate,
-  onOpenAuth,
-  onSignOut,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 border-b border-sky-400/15 bg-[#091122]/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Interactive Architectural ENK LAB Logo */}
+        {/* Left Zone: Interactive Architectural ENK LAB Logo */}
         <a
           href="#home"
           onClick={(e) => {
@@ -139,76 +133,40 @@ export default function Navbar({
           <span className="sr-only">ENK LAB</span>
         </a>
 
-        {/* Zone 2: Clean Top Navigation Tabs */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-6 text-sm font-medium"
-        >
-          {NAV_TABS.map((tab) => {
-            const isActive = activeSection === tab.id;
-            return (
-              <a
-                key={tab.id}
-                href={tab.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(tab.id);
-                }}
-                aria-current={isActive ? 'page' : undefined}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded ${
-                  isActive
-                    ? 'text-white font-semibold'
-                    : 'text-slate-300 hover:text-amber-300'
-                }`}
-              >
-                <span>{tab.label}</span>
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-sky-400 via-amber-400 to-emerald-400"
-                  />
-                )}
-              </a>
-            );
-          })}
-        </nav>
-
-        {/* Zone 3: Auth Actions */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          {currentUser ? (
-            <div className="hidden sm:flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/35 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-100 whitespace-nowrap">
-                <UserCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                <span className="max-w-[130px] truncate">{currentUser.fullName}</span>
-              </span>
-              <button
-                type="button"
-                onClick={onSignOut}
-                aria-label="Sign out"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-slate-800 hover:text-white whitespace-nowrap cursor-pointer"
-              >
-                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Sign Out</span>
-              </button>
-            </div>
-          ) : (
-            <div className="hidden sm:flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => onOpenAuth('signin')}
-                className="rounded-lg px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/10 hover:text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-              >
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenAuth('signup')}
-                className="rounded-lg bg-gradient-to-r from-amber-500 to-amber-400 px-4 py-2 text-xs font-bold text-slate-950 shadow-md shadow-amber-500/20 transition-all hover:from-amber-400 hover:to-amber-300 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-              >
-                Sign Up
-              </button>
-            </div>
-          )}
+        {/* Right Zone: Clean Top Navigation Tabs + Mobile Drawer Toggle */}
+        <div className="flex items-center shrink-0">
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden md:flex items-center gap-7 text-sm font-medium"
+          >
+            {NAV_TABS.map((tab) => {
+              const isActive = activeSection === tab.id;
+              return (
+                <a
+                  key={tab.id}
+                  href={tab.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(tab.id);
+                  }}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded ${
+                    isActive
+                      ? 'text-white font-semibold'
+                      : 'text-slate-300 hover:text-amber-300'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-sky-400 via-amber-400 to-emerald-400"
+                    />
+                  )}
+                </a>
+              );
+            })}
+          </nav>
 
           <button
             type="button"
@@ -255,42 +213,6 @@ export default function Navbar({
                 </a>
               );
             })}
-
-            {currentUser ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onSignOut();
-                }}
-                className="mt-2 w-full rounded-lg border border-slate-700 px-4 py-2.5 text-center text-sm font-semibold text-slate-200 hover:bg-slate-800 cursor-pointer"
-              >
-                Sign Out ({currentUser.fullName})
-              </button>
-            ) : (
-              <div className="mt-2 grid grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenAuth('signin');
-                  }}
-                  className="rounded-lg border border-slate-700 px-4 py-2.5 text-center text-sm font-semibold text-slate-200 hover:bg-slate-800 cursor-pointer"
-                >
-                  Sign In
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenAuth('signup');
-                  }}
-                  className="rounded-lg bg-amber-500 px-4 py-2.5 text-center text-sm font-semibold text-slate-950 hover:bg-amber-400 cursor-pointer"
-                >
-                  Sign Up
-                </button>
-              </div>
-            )}
           </div>
         </nav>
       )}

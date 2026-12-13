@@ -72,8 +72,8 @@ export default function HeroSection({
                 </span>
               </h1>
               <p className="font-mono text-xs sm:text-sm font-semibold tracking-wide text-amber-300">
-                Civil Engineer <span className="text-sky-400">•</span> Construction Management{' '}
-                <span className="text-emerald-400">•</span> Applied AI Builder
+                Civil Engineer <span className="text-sky-400" aria-hidden="true">•</span> Project Controls &amp; Contracts{' '}
+                <span className="text-emerald-400" aria-hidden="true">•</span> GenAI Solutions
               </p>
             </div>
 

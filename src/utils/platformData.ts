@@ -21,6 +21,8 @@ export interface ServiceItem {
   caption: string;
   accent: 'sky' | 'emerald' | 'amber' | 'indigo';
   tag: string;
+  imagePath: string;
+  imageAlt: string;
 }
 
 export interface InquiryFormInput {
@@ -66,8 +68,22 @@ export const PORTFOLIO_CONTROLS_IMAGE_PATH =
   '/src/assets/images/bento_civil_construction_1797159672264.jpg';
 export const PORTFOLIO_BLUEPRINT_IMAGE_PATH =
   '/src/assets/images/bento_structural_blueprint_1797159672572.jpg';
+
+export const SERVICE_2D_IMAGE_PATH =
+  '/src/assets/images/service_2d_floorplan_1797182016583.jpg';
+export const SERVICE_3D_IMAGE_PATH =
+  '/src/assets/images/service_3d_residence_1797182016588.jpg';
+export const SERVICE_P6_IMAGE_PATH =
+  '/src/assets/images/service_p6_controls_1797182018566.jpg';
+export const SERVICE_GENAI_IMAGE_PATH =
+  '/src/assets/images/service_genai_node_1797182018615.jpg';
+
 export const INTERACTIVE_PORTFOLIO_URL = 'https://nadar-khan-portfolio.vercel.app';
 export const CONTACT_EMAIL = 'ce16.nadarkhan@gmail.com';
+export const CONTACT_PHONE_RAW = '+923137376788';
+export const CONTACT_PHONE_DISPLAY = '+92 313 7376788';
+export const CONTACT_WHATSAPP_WA_NUMBER = '923137376788';
+export type DeliveryChannel = 'whatsapp' | 'gmail';
 
 export const HERO_CREDENTIALS = [
   { label: 'PEC Registered', value: 'Civil Engineer', tone: 'emerald' },
@@ -83,6 +99,8 @@ export const CORE_SERVICES: ServiceItem[] = [
     caption: 'Architectural floor plans, working drawings & CAD drafting (AutoCAD).',
     accent: 'sky',
     tag: 'AutoCAD',
+    imagePath: SERVICE_2D_IMAGE_PATH,
+    imageAlt: 'Top-down 2D architectural residential house CAD floor plan with dimensions and furniture',
   },
   {
     id: '3d-modeling',
@@ -90,6 +108,8 @@ export const CORE_SERVICES: ServiceItem[] = [
     caption: 'Residential 3D building modeling & exterior visualization (Revit).',
     accent: 'emerald',
     tag: 'Revit BIM',
+    imagePath: SERVICE_3D_IMAGE_PATH,
+    imageAlt: 'Photorealistic 3D architectural exterior render of an ultra-modern two-story house',
   },
   {
     id: 'project-planning-controls',
@@ -97,6 +117,8 @@ export const CORE_SERVICES: ServiceItem[] = [
     caption: 'Primavera P6 scheduling, baselines & progress tracking.',
     accent: 'amber',
     tag: 'Primavera P6',
+    imagePath: SERVICE_P6_IMAGE_PATH,
+    imageAlt: 'Primavera P6 project schedule Gantt chart with critical path links and S-curve chart',
   },
   {
     id: 'gen-ai-solutions',
@@ -104,6 +126,8 @@ export const CORE_SERVICES: ServiceItem[] = [
     caption: 'Custom AI workflows & automation tools for engineering tasks.',
     accent: 'indigo',
     tag: 'AI Workflows',
+    imagePath: SERVICE_GENAI_IMAGE_PATH,
+    imageAlt: 'Engineering AI interface connecting architectural blueprints and contract clauses',
   },
 ];
 
@@ -115,42 +139,42 @@ export const AI_TOOL_PLACEHOLDER_SLOTS = [
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    id: 'planning-project-controls',
-    category: 'controls',
-    categoryLabel: 'Project Controls',
-    title: 'Construction Planning & Controls',
-    summary:
-      'Primavera P6 baseline schedules, S-curve tracking, and structured progress monitoring workflows.',
-    imagePath: PORTFOLIO_CONTROLS_IMAGE_PATH,
-    imageAlt: 'Civil infrastructure viaduct construction and site execution at dusk',
-    metrics: ['Primavera P6', 'S-Curves'],
-    deliverables: ['Baseline Schedules', 'Progress Tracking', 'Delay Analysis'],
-    accent: 'amber',
-  },
-  {
     id: 'circular-construction-sd',
     category: 'research',
-    categoryLabel: 'Q1 Research',
-    title: 'Circular Construction System Dynamics',
+    categoryLabel: 'Q1 Research • NUST',
+    title: 'Circular Construction Transition — System Dynamics',
     summary:
-      'Peer-reviewed Q1 Elsevier research modeling material circularity and lifecycle feedback loops.',
+      'Peer-reviewed Q1 Elsevier research modeling social sustainability dynamics and policy levers in circular construction.',
     imagePath: PORTFOLIO_BLUEPRINT_IMAGE_PATH,
     imageAlt: 'Precision structural engineering blueprint and architectural CAD layout',
     metrics: ['Elsevier Q1', 'System Dynamics'],
-    deliverables: ['Causal Loop Modeling', 'Material Reuse Flows', 'Policy Simulation'],
+    deliverables: ['Causal Loop Modeling', 'Social Sustainability', 'Policy Levers'],
     accent: 'emerald',
+  },
+  {
+    id: 'planning-project-controls',
+    category: 'controls',
+    categoryLabel: 'Project Controls & Billing',
+    title: 'Site Execution, P6 Scheduling & IPC Automation',
+    summary:
+      'Field quantity verification, Primavera P6 baseline tracking, FIDIC/KPPRA compliance, and automated Excel/VBA running bills.',
+    imagePath: PORTFOLIO_CONTROLS_IMAGE_PATH,
+    imageAlt: 'Civil infrastructure viaduct construction and site execution at dusk',
+    metrics: ['Primavera P6', 'Excel/VBA'],
+    deliverables: ['Quantity Verification', 'Baseline Tracking', 'IPC Automation'],
+    accent: 'amber',
   },
   {
     id: 'applied-ai-prototypes',
     category: 'ai',
-    categoryLabel: 'Applied AI',
-    title: 'Applied AI Workflow Prototypes',
+    categoryLabel: 'Applied GenAI • Engineering',
+    title: 'Clause-Grounded Contract & Procurement Assistants',
     summary:
-      'Structured prompt engineering and automated workflow pipelines tailored for engineering tasks.',
+      'Domain-specific RAG workflows built via structured prompt engineering to retrieve verified citations from engineering contracts.',
     imagePath: HERO_IMAGE_PATH,
     imageAlt: 'Cable-stayed civil engineering bridge structure representing applied structural AI',
-    metrics: ['Prompt Systems', 'Automation'],
-    deliverables: ['Document Parsing', 'Structured Prompts', 'Workflow Automation'],
+    metrics: ['RAG Workflows', 'Prompt Engineering'],
+    deliverables: ['Contract Retrieval', 'Verified Citations', 'Structured Prompts'],
     accent: 'sky',
   },
 ];
@@ -243,4 +267,39 @@ export function createInquiryRecord(
     referenceId: `ENK-${year}-${suffix}`,
     submittedAt: now.toISOString(),
   };
+}
+
+export function formatInquiryBody(record: SubmittedInquiry): string {
+  return [
+    `Hello Engr. Nadar Khan (${record.referenceId})`,
+    `Name: ${record.name}`,
+    `Email: ${record.email}`,
+    `WhatsApp: ${record.whatsapp || 'N/A'}`,
+    `Phone: ${record.phone || 'N/A'}`,
+    '',
+    `Query:`,
+    record.message,
+  ].join('\n');
+}
+
+export function buildWhatsAppQueryUrl(record: SubmittedInquiry): string {
+  return `https://wa.me/${CONTACT_WHATSAPP_WA_NUMBER}?text=${encodeURIComponent(
+    formatInquiryBody(record)
+  )}`;
+}
+
+export function buildGmailComposeUrl(record: SubmittedInquiry): string {
+  const subject = `Website Inquiry from ${record.name} (${record.referenceId})`;
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    CONTACT_EMAIL
+  )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+    formatInquiryBody(record)
+  )}`;
+}
+
+export function buildMailtoQueryUrl(record: SubmittedInquiry): string {
+  const subject = `Website Inquiry from ${record.name} (${record.referenceId})`;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    subject
+  )}&body=${encodeURIComponent(formatInquiryBody(record))}`;
 }

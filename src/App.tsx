@@ -6,10 +6,7 @@ import ServicesSection from './components/ServicesSection';
 import AIToolsPlaceholderSection from './components/AIToolsPlaceholderSection';
 import PortfolioSection from './components/PortfolioSection';
 import ContactFooter from './components/ContactFooter';
-import AuthModal from './components/AuthModal';
 import {
-  AuthMode,
-  DemoUser,
   NavSectionId,
   PortfolioCategory,
   SubmittedInquiry,
@@ -18,11 +15,6 @@ import {
 export default function App() {
   const [activeSection, setActiveSection] = useState<NavSectionId>('home');
   const [portfolioCategory, setPortfolioCategory] = useState<PortfolioCategory>('all');
-  const [authModal, setAuthModal] = useState<{ open: boolean; mode: AuthMode }>({
-    open: false,
-    mode: 'signup',
-  });
-  const [currentUser, setCurrentUser] = useState<DemoUser | null>(null);
   const [toastMessage, setToastMessage] = useState<{
     title: string;
     detail: string;
@@ -34,14 +26,6 @@ export default function App() {
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }, []);
-
-  const handleAuthenticated = useCallback((user: DemoUser) => {
-    setCurrentUser(user);
-    setToastMessage({
-      title: `Welcome, ${user.fullName}`,
-      detail: user.provider === 'google' ? 'Google session active' : user.email,
-    });
   }, []);
 
   const handleInquirySubmitted = useCallback((record: SubmittedInquiry) => {
@@ -63,13 +47,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
       <Navbar
         activeSection={activeSection}
-        currentUser={currentUser}
         onNavigate={navigateToSection}
-        onOpenAuth={(mode) => setAuthModal({ open: true, mode })}
-        onSignOut={() => {
-          setCurrentUser(null);
-          setToastMessage({ title: 'Signed Out', detail: 'Session closed' });
-        }}
       />
 
       <main className="flex-1">
@@ -91,13 +69,6 @@ export default function App() {
       <ContactFooter
         onNavigate={navigateToSection}
         onInquirySubmitted={handleInquirySubmitted}
-      />
-
-      <AuthModal
-        isOpen={authModal.open}
-        initialMode={authModal.mode}
-        onClose={() => setAuthModal((prev) => ({ ...prev, open: false }))}
-        onAuthenticated={handleAuthenticated}
       />
 
       {toastMessage && (

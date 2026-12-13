@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Box, CalendarRange, Compass, Cpu } from 'lucide-react';
 import { CORE_SERVICES, ServiceItem } from '../utils/platformData';
 
@@ -8,6 +9,7 @@ const CARD_THEME: Record<
     topBar: string;
     visualBg: string;
     tagText: string;
+    bannerTag: string;
     iconBox: string;
   }
 > = {
@@ -16,6 +18,7 @@ const CARD_THEME: Record<
     topBar: 'from-sky-500 to-blue-600',
     visualBg: 'from-[#0B1733] via-[#0F244D] to-[#09152E]',
     tagText: 'text-sky-700',
+    bannerTag: 'text-sky-300',
     iconBox: 'border-sky-400/40 bg-sky-500/20 text-sky-300',
   },
   emerald: {
@@ -23,6 +26,7 @@ const CARD_THEME: Record<
     topBar: 'from-emerald-500 to-teal-600',
     visualBg: 'from-[#091F24] via-[#0E333B] to-[#081A1F]',
     tagText: 'text-emerald-700',
+    bannerTag: 'text-emerald-300',
     iconBox: 'border-emerald-400/40 bg-emerald-500/20 text-emerald-300',
   },
   amber: {
@@ -30,6 +34,7 @@ const CARD_THEME: Record<
     topBar: 'from-amber-500 to-orange-500',
     visualBg: 'from-[#1F170A] via-[#2D200C] to-[#171107]',
     tagText: 'text-amber-700',
+    bannerTag: 'text-amber-300',
     iconBox: 'border-amber-400/40 bg-amber-500/20 text-amber-300',
   },
   indigo: {
@@ -37,16 +42,17 @@ const CARD_THEME: Record<
     topBar: 'from-indigo-500 to-blue-600',
     visualBg: 'from-[#121433] via-[#1B1F4D] to-[#0D1029]',
     tagText: 'text-indigo-700',
+    bannerTag: 'text-indigo-300',
     iconBox: 'border-indigo-400/40 bg-indigo-500/20 text-indigo-300',
   },
 };
 
-function ServiceVisualGraphic({ service }: { service: ServiceItem }) {
+function ServiceVisualFallback({ service }: { service: ServiceItem }) {
   const theme = CARD_THEME[service.accent];
 
   return (
     <div
-      className={`relative flex h-28 items-center justify-between overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br ${theme.visualBg} px-4`}
+      className={`flex h-full w-full items-center justify-between bg-gradient-to-br ${theme.visualBg} px-4`}
     >
       <div
         className={`flex h-11 w-11 items-center justify-center rounded-xl border ${theme.iconBox} shadow-inner`}
@@ -97,6 +103,69 @@ function ServiceVisualGraphic({ service }: { service: ServiceItem }) {
   );
 }
 
+function ServiceCard({ service }: { service: ServiceItem }) {
+  const [imgError, setImgError] = useState(false);
+  const theme = CARD_THEME[service.accent];
+
+  return (
+    <article
+      data-testid={`service-card-${service.id}`}
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl ${theme.cardRing}`}
+    >
+      <div
+        aria-hidden="true"
+        className={`relative z-10 h-1 w-full bg-gradient-to-r ${theme.topBar}`}
+      />
+
+      <div className="flex-1 flex flex-col">
+        {/* Realistic High-Resolution Visual Thumbnail Banner */}
+        <div className="relative h-40 w-full overflow-hidden bg-[#091122]">
+          {!imgError ? (
+            <img
+              src={service.imagePath}
+              alt={service.imageAlt}
+              referrerPolicy="no-referrer"
+              onError={() => setImgError(true)}
+              className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.04]"
+            />
+          ) : (
+            <ServiceVisualFallback service={service} />
+          )}
+
+          {/* Subtle Dark Gradient Framing so Titles & Tags Stay Sharp */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091122]/90 via-[#091122]/30 to-[#091122]/15"
+          />
+
+          <div className="absolute bottom-2.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+            <span className={`font-mono text-[11px] font-semibold ${theme.bannerTag}`}>
+              {service.tag}
+            </span>
+            <span className={`flex h-7 w-7 items-center justify-center rounded-lg border backdrop-blur-md ${theme.iconBox}`}>
+              {service.id === '2d-drawing' && <Compass className="h-3.5 w-3.5" aria-hidden="true" />}
+              {service.id === '3d-modeling' && <Box className="h-3.5 w-3.5" aria-hidden="true" />}
+              {service.id === 'project-planning-controls' && (
+                <CalendarRange className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              {service.id === 'gen-ai-solutions' && <Cpu className="h-3.5 w-3.5" aria-hidden="true" />}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex-1 p-5">
+          <h3 className="font-display text-base font-bold text-slate-900">
+            {service.title}
+          </h3>
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+            {service.caption}
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function ServicesSection() {
   return (
     <section id="services" className="bg-white border-b border-slate-200 py-16 sm:py-20">
@@ -119,41 +188,9 @@ export default function ServicesSection() {
           data-testid="services-grid"
           className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {CORE_SERVICES.map((service) => {
-            const theme = CARD_THEME[service.accent];
-            return (
-              <article
-                key={service.id}
-                data-testid={`service-card-${service.id}`}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl ${theme.cardRing}`}
-              >
-                <div
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.topBar}`}
-                />
-
-                <div>
-                  <ServiceVisualGraphic service={service} />
-
-                  <div className="mt-4 flex items-center justify-between gap-2">
-                    <h3 className="font-display text-base font-bold text-slate-900">
-                      {service.title}
-                    </h3>
-                  </div>
-
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    {service.caption}
-                  </p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span className={`font-mono text-[11px] font-semibold ${theme.tagText}`}>
-                    {service.tag}
-                  </span>
-                </div>
-              </article>
-            );
-          })}
+          {CORE_SERVICES.map((service) => (
+            <ServiceCard key={service.id} service={service} />
+          ))}
         </div>
       </div>
     </section>

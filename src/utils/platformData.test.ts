@@ -3,10 +3,14 @@ import assert from 'node:assert/strict';
 import {
   AI_TOOL_PLACEHOLDER_SLOTS,
   CONTACT_EMAIL,
+  CONTACT_PHONE_RAW,
   CORE_SERVICES,
   INTERACTIVE_PORTFOLIO_URL,
   PORTFOLIO_PROJECTS,
   PROFILE_IMAGE_PATH,
+  buildGmailComposeUrl,
+  buildMailtoQueryUrl,
+  buildWhatsAppQueryUrl,
   countPortfolioByCategory,
   createInquiryRecord,
   filterPortfolioByCategory,
@@ -30,19 +34,43 @@ test('countPortfolioByCategory returns accurate category counts', () => {
   });
 });
 
-test('CORE_SERVICES has 4 cards, AI placeholder has modular slots, and removed tool names do not appear', () => {
+test('CORE_SERVICES has 4 cards with banner images, AI placeholder has modular slots, and portfolio reflects grounded work', () => {
   assert.equal(CORE_SERVICES.length, 4);
+  for (const service of CORE_SERVICES) {
+    assert.ok(service.imagePath.startsWith('/src/assets/images/service_'));
+    assert.ok(service.imageAlt.length > 10);
+  }
+
   assert.equal(AI_TOOL_PLACEHOLDER_SLOTS.length, 3);
   assert.equal(PROFILE_IMAGE_PATH, '/assets/aistudio/1772925336733_1__97a3410b.png');
   assert.equal(INTERACTIVE_PORTFOLIO_URL, 'https://nadar-khan-portfolio.vercel.app');
   assert.equal(CONTACT_EMAIL, 'ce16.nadarkhan@gmail.com');
+  assert.equal(CONTACT_PHONE_RAW, '+923137376788');
 
-  const serialized = JSON.stringify({
+  assert.equal(
+    PORTFOLIO_PROJECTS[0].title,
+    'Circular Construction Transition — System Dynamics'
+  );
+  assert.equal(PORTFOLIO_PROJECTS[0].categoryLabel, 'Q1 Research • NUST');
+  assert.equal(
+    PORTFOLIO_PROJECTS[1].title,
+    'Site Execution, P6 Scheduling & IPC Automation'
+  );
+  assert.equal(PORTFOLIO_PROJECTS[1].categoryLabel, 'Project Controls & Billing');
+  assert.equal(
+    PORTFOLIO_PROJECTS[2].title,
+    'Clause-Grounded Contract & Procurement Assistants'
+  );
+  assert.equal(PORTFOLIO_PROJECTS[2].categoryLabel, 'Applied GenAI • Engineering');
+
+  const toolsAndServicesSerialized = JSON.stringify({
     CORE_SERVICES,
-    PORTFOLIO_PROJECTS,
     AI_TOOL_PLACEHOLDER_SLOTS,
   });
-  assert.equal(/epads|fidic|kppra|running bill|\bipc\b/i.test(serialized), false);
+  assert.equal(
+    /epads|fidic|kppra|running bill|\bipc\b/i.test(toolsAndServicesSerialized),
+    false
+  );
 });
 
 test('validateInquiryForm validates required and contact fields cleanly', () => {
@@ -109,4 +137,33 @@ test('createInquiryRecord trims inputs and generates ENK reference ID', () => {
   assert.equal(record.whatsapp, '+92 300 9876543');
   assert.equal(record.phone, '0300-9876543');
   assert.match(record.referenceId, /^ENK-2026-\d{5}$/);
+});
+
+test('WhatsApp, Gmail, and mailto URL builders target +923137376788 and ce16.nadarkhan@gmail.com', () => {
+  const record = createInquiryRecord(
+    {
+      name: 'Ali Raza',
+      email: 'ali@example.com',
+      whatsapp: '+92 311 0001112',
+      phone: '091-1234567',
+      message: 'Need Revit 3D exterior design.',
+    },
+    new Date('2026-12-13T12:00:00.000Z')
+  );
+
+  const waUrl = buildWhatsAppQueryUrl(record);
+  assert.ok(waUrl.startsWith('https://wa.me/923137376788?text='));
+  assert.ok(waUrl.includes(encodeURIComponent('Ali Raza')));
+  assert.ok(waUrl.includes(encodeURIComponent('Need Revit 3D exterior design.')));
+
+  const gmailUrl = buildGmailComposeUrl(record);
+  assert.ok(
+    gmailUrl.startsWith(
+      'https://mail.google.com/mail/?view=cm&fs=1&to=ce16.nadarkhan%40gmail.com'
+    )
+  );
+  assert.ok(gmailUrl.includes(encodeURIComponent('Need Revit 3D exterior design.')));
+
+  const mailtoUrl = buildMailtoQueryUrl(record);
+  assert.ok(mailtoUrl.startsWith('mailto:ce16.nadarkhan@gmail.com?subject='));
 });

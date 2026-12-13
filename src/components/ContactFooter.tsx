@@ -11,9 +11,16 @@ import {
 } from 'lucide-react';
 import {
   CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_RAW,
+  CONTACT_WHATSAPP_WA_NUMBER,
+  DeliveryChannel,
   InquiryFormInput,
   NavSectionId,
   SubmittedInquiry,
+  buildGmailComposeUrl,
+  buildMailtoQueryUrl,
+  buildWhatsAppQueryUrl,
   createInquiryRecord,
   validateInquiryForm,
 } from '../utils/platformData';
@@ -33,6 +40,21 @@ const QUICK_TABS: { id: NavSectionId; label: string; href: string }[] = [
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
+function triggerExternalDispatch(url: string) {
+  try {
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+  } catch {
+    // Direct buttons remain available in the confirmation panel
+  }
+}
+
 export default function ContactFooter({
   onNavigate,
   onInquirySubmitted,
@@ -42,6 +64,7 @@ export default function ContactFooter({
   const [whatsapp, setWhatsapp] = useState('');
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
+  const [channel, setChannel] = useState<DeliveryChannel>('whatsapp');
   const [errors, setErrors] = useState<Partial<Record<keyof InquiryFormInput, string>>>({});
   const [lastSubmitted, setLastSubmitted] = useState<SubmittedInquiry | null>(null);
 
@@ -67,6 +90,12 @@ export default function ContactFooter({
       // Ignore storage restrictions
     }
 
+    const targetUrl =
+      channel === 'whatsapp'
+        ? buildWhatsAppQueryUrl(record)
+        : buildGmailComposeUrl(record);
+    triggerExternalDispatch(targetUrl);
+
     setName('');
     setEmail('');
     setWhatsapp('');
@@ -74,16 +103,6 @@ export default function ContactFooter({
     setMessage('');
     onInquirySubmitted(record);
   };
-
-  const mailtoHref = lastSubmitted
-    ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-        `Website Inquiry from ${lastSubmitted.name} (${lastSubmitted.referenceId})`
-      )}&body=${encodeURIComponent(
-        `Name: ${lastSubmitted.name}\nEmail: ${lastSubmitted.email}\nWhatsApp: ${
-          lastSubmitted.whatsapp || 'N/A'
-        }\nPhone: ${lastSubmitted.phone || 'N/A'}\n\nQuery:\n${lastSubmitted.message}`
-      )}`
-    : `mailto:${CONTACT_EMAIL}`;
 
   return (
     <footer
@@ -94,7 +113,7 @@ export default function ContactFooter({
         {/* Compact Dark Glass Quick-Contact Card */}
         <div className="rounded-2xl border border-sky-400/20 bg-slate-900/80 p-6 sm:p-7 backdrop-blur-xl shadow-xl">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-            {/* Left Side: Direct Email & Short Prompt */}
+            {/* Left Side: Direct Email, WhatsApp & Phone Links */}
             <div className="lg:col-span-5 space-y-4">
               <div className="space-y-1.5">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-300">
@@ -104,17 +123,37 @@ export default function ContactFooter({
                   Connect with Engr. Nadar Khan
                 </h2>
                 <p className="text-xs sm:text-sm leading-relaxed text-slate-300">
-                  Send your engineering query directly here or reach out by email for CAD, Revit, Primavera P6, or AI workflow projects.
+                  Reach out directly via WhatsApp, phone call, or Gmail—or send your query below.
                 </p>
               </div>
 
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex items-center gap-2.5 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-2.5 text-xs sm:text-sm font-mono font-semibold text-amber-300 transition-colors hover:border-amber-400/60 hover:bg-amber-500/15"
-              >
-                <Mail className="h-4 w-4 text-amber-400 shrink-0" aria-hidden="true" />
-                <span>{CONTACT_EMAIL}</span>
-              </a>
+              <div className="flex flex-col gap-2.5">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-2.5 text-xs sm:text-sm font-mono font-semibold text-amber-300 transition-colors hover:border-amber-400/60 hover:bg-amber-500/15"
+                >
+                  <Mail className="h-4 w-4 text-amber-400 shrink-0" aria-hidden="true" />
+                  <span>{CONTACT_EMAIL}</span>
+                </a>
+
+                <a
+                  href={`https://wa.me/${CONTACT_WHATSAPP_WA_NUMBER}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-2.5 text-xs sm:text-sm font-mono font-semibold text-emerald-200 transition-colors hover:border-emerald-400/60 hover:bg-emerald-500/15"
+                >
+                  <MessageCircle className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                  <span>WhatsApp: {CONTACT_PHONE_DISPLAY}</span>
+                </a>
+
+                <a
+                  href={`tel:${CONTACT_PHONE_RAW}`}
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-sky-400/30 bg-sky-500/10 px-4 py-2.5 text-xs sm:text-sm font-mono font-semibold text-sky-200 transition-colors hover:border-sky-400/60 hover:bg-sky-500/15"
+                >
+                  <Phone className="h-4 w-4 text-sky-400 shrink-0" aria-hidden="true" />
+                  <span>Phone: {CONTACT_PHONE_DISPLAY}</span>
+                </a>
+              </div>
             </div>
 
             {/* Right Side: Always-Visible Compact Query Form */}
@@ -129,7 +168,7 @@ export default function ContactFooter({
                       <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" aria-hidden="true" />
                       <div>
                         <p className="text-sm font-semibold text-white">
-                          Thank you, {lastSubmitted.name} — Query saved
+                          Query ready, {lastSubmitted.name}
                         </p>
                         <p className="font-mono text-xs text-emerald-300">
                           Ref: {lastSubmitted.referenceId}
@@ -145,13 +184,33 @@ export default function ContactFooter({
                     </button>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
                     <a
-                      href={mailtoHref}
+                      href={buildWhatsAppQueryUrl(lastSubmitted)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Send on WhatsApp</span>
+                    </a>
+
+                    <a
+                      href={buildGmailComposeUrl(lastSubmitted)}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-400 px-3.5 py-2 text-xs font-bold text-slate-950 hover:from-amber-400 hover:to-amber-300 transition-all"
                     >
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Send via Email App</span>
+                      <span>Send via Gmail</span>
+                    </a>
+
+                    <a
+                      href={buildMailtoQueryUrl(lastSubmitted)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-600 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-slate-400 hover:text-white transition-colors"
+                    >
+                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Mail App</span>
                     </a>
                   </div>
                 </div>
@@ -284,7 +343,42 @@ export default function ContactFooter({
                     )}
                   </div>
 
-                  <div className="sm:col-span-2 flex justify-end pt-1">
+                  <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div
+                      role="radiogroup"
+                      aria-label="Query delivery channel"
+                      className="inline-flex items-center gap-1 rounded-xl border border-slate-700/80 bg-slate-950/80 p-1"
+                    >
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={channel === 'whatsapp'}
+                        onClick={() => setChannel('whatsapp')}
+                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                          channel === 'whatsapp'
+                            ? 'bg-emerald-500 text-slate-950'
+                            : 'text-slate-300 hover:text-white'
+                        }`}
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>WhatsApp</span>
+                      </button>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={channel === 'gmail'}
+                        onClick={() => setChannel('gmail')}
+                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                          channel === 'gmail'
+                            ? 'bg-amber-400 text-slate-950'
+                            : 'text-slate-300 hover:text-white'
+                        }`}
+                      >
+                        <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Gmail</span>
+                      </button>
+                    </div>
+
                     <button
                       type="submit"
                       className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 px-5 py-2.5 text-xs font-bold text-slate-950 shadow-md shadow-amber-500/15 transition-all hover:-translate-y-0.5 hover:from-amber-400 hover:to-amber-300 cursor-pointer whitespace-nowrap"
