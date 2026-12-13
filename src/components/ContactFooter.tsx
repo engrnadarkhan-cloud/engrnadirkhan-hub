@@ -77,7 +77,7 @@ export default function ContactFooter({
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <h2 className="font-display text-lg sm:text-xl font-bold text-white">
-                Connect with Engr. Nadir Khan
+                Connect with Engr. Nadar Khan
               </h2>
               <p className="text-xs sm:text-sm text-slate-300">
                 Direct email:{' '}
@@ -227,7 +227,7 @@ export default function ContactFooter({
         {/* Minimal Tab Links & Social Icons */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-slate-400">
           <div className="flex flex-wrap items-center gap-5">
-            <span>&copy; {new Date().getFullYear()} ENGR. NADIR KHAN</span>
+            <span>&copy; {new Date().getFullYear()} ENGR. NADAR KHAN</span>
             <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-4">
               {QUICK_TABS.map((tab) => (
                 <a

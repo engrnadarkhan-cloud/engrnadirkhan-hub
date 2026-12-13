@@ -68,7 +68,7 @@ export default function HeroSection({
               <h1 className="font-display text-[2.6rem] sm:text-[3.4rem] lg:text-[3.9rem] font-bold leading-[1.04] tracking-tight text-white [text-wrap:balance]">
                 Engr.{' '}
                 <span className="bg-gradient-to-r from-white via-sky-200 to-amber-300 bg-clip-text text-transparent">
-                  Nadir Khan
+                  Nadar Khan
                 </span>
               </h1>
               <p className="font-mono text-xs sm:text-sm font-semibold tracking-wide text-amber-300">
@@ -146,7 +146,7 @@ export default function HeroSection({
                   {!profileImgError ? (
                     <img
                       src={PROFILE_IMAGE_PATH}
-                      alt="Engr. Nadir Khan, PEC Registered Civil Engineer"
+                      alt="Engr. Nadar Khan, PEC Registered Civil Engineer"
                       referrerPolicy="no-referrer"
                       onError={() => setProfileImgError(true)}
                       className="h-full w-full object-cover object-top scale-[1.16] origin-[50%_18%]"
@@ -156,9 +156,9 @@ export default function HeroSection({
                       data-testid="profile-fallback"
                       className="flex h-full w-full flex-col items-center justify-center p-6 text-center blueprint-grid-dark"
                     >
-                      <ArchitecturalMonogram className="h-14 w-14" />
+                      <ArchitecturalMonogram className="w-36" />
                       <p className="mt-3 font-display text-sm font-bold tracking-wider text-white">
-                        ENGR. NADIR KHAN
+                        ENGR. NADAR KHAN
                       </p>
                     </div>
                   )}

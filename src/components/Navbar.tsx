@@ -18,65 +18,94 @@ const NAV_TABS: { id: NavSectionId; label: string; href: string }[] = [
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
-export function ArchitecturalMonogram({ className = 'h-9 w-9' }: { className?: string }) {
+export function ArchitecturalMonogram({ className = 'w-[112px]' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 44 44"
-      className={className}
-      fill="none"
-      aria-hidden="true"
-    >
-      {/* Deep Slate Structural Prism Badge */}
-      <polygon
-        points="22,2 40,12 40,32 22,42 4,32 4,12"
-        fill="#0F172A"
-        stroke="#F59E0B"
-        strokeWidth="1.4"
-      />
-      {/* Isometric Prism Structural Facet Lines */}
-      <path
-        d="M4 12L22 21L40 12"
-        stroke="#334155"
-        strokeWidth="1"
-      />
-      <path
-        d="M22 2V42"
-        stroke="#1E293B"
-        strokeWidth="1"
-      />
-      {/* Bridge-Arch Tension Chord */}
-      <path
-        d="M8.5 31C14 25.5 30 25.5 35.5 31"
-        stroke="#F59E0B"
-        strokeOpacity="0.85"
-        strokeWidth="1.25"
-        strokeLinecap="round"
-      />
-      {/* Precision Geometric N (Crisp White) */}
-      <path
-        d="M11.5 28.5V14L20.5 28.5V14"
-        stroke="#FFFFFF"
-        strokeWidth="2.1"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      {/* Precision Geometric K Sharing Structural Pier (White + Brushed Gold Accent) */}
-      <path
-        d="M24 14V28.5"
-        stroke="#FFFFFF"
-        strokeWidth="2.1"
-        strokeLinecap="square"
-      />
-      <path
-        d="M32.5 14L24.5 21.5L32.5 28.5"
-        stroke="#F59E0B"
-        strokeWidth="2.1"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      {/* Structural Keystone Vertex */}
-      <polygon points="22,3.5 24,5.5 22,7.5 20,5.5" fill="#F59E0B" />
-    </svg>
+    <div className={`inline-flex flex-col items-center select-none ${className}`}>
+      <svg
+        viewBox="0 0 138 38"
+        className="w-full h-auto block overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="enkWhiteSheen" x1="0" y1="2" x2="0" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#CBD5E1" />
+          </linearGradient>
+          <linearGradient id="enkCyanWing" x1="15" y1="15" x2="37" y2="23" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#38BDF8" />
+            <stop offset="100%" stopColor="#2563EB" />
+          </linearGradient>
+          <linearGradient id="enkEmeraldTruss" x1="46" y1="2" x2="85" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#34D399" />
+            <stop offset="55%" stopColor="#14B8A6" />
+            <stop offset="100%" stopColor="#38BDF8" />
+          </linearGradient>
+          <linearGradient id="enkGoldChevron" x1="103.5" y1="2" x2="136" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FEF08A" />
+            <stop offset="48%" stopColor="#F59E0B" />
+            <stop offset="100%" stopColor="#EA580C" />
+          </linearGradient>
+        </defs>
+
+        {/* Sculpted E: Chamfered White Spine + Parallel Forward-Slanted Cantilevers */}
+        <path
+          d="M6 2H42L38.5 10H11.5V28H40L36.5 36H2V6L6 2Z"
+          fill="url(#enkWhiteSheen)"
+        />
+        <path
+          d="M15 15H37L33.5 23H15V15Z"
+          fill="url(#enkCyanWing)"
+        />
+
+        {/* Sculpted N: Crisp Upright Piers + Flush Corner-to-Corner Emerald-Sky Diagonal Truss */}
+        <path
+          d="M46 2H56V36H46V2Z"
+          fill="url(#enkWhiteSheen)"
+        />
+        <path
+          d="M75 2H85V36H75V2Z"
+          fill="url(#enkWhiteSheen)"
+        />
+        <path
+          d="M46 2H56.5L85 36H74.5L46 2Z"
+          fill="url(#enkEmeraldTruss)"
+        />
+
+        {/* Sculpted K: Upright Structural Pier + Kinetic Brushed-Gold Chevron */}
+        <path
+          d="M90 2H100V36H90V2Z"
+          fill="url(#enkWhiteSheen)"
+        />
+        <path
+          d="M103.5 16.5L122.5 2H136L112.5 19L136 36H122L103.5 21.5V16.5Z"
+          fill="url(#enkGoldChevron)"
+        />
+      </svg>
+
+      {/* Architectural Datum Line + Widely-Tracked LAB Wordmark */}
+      <div className="mt-1.5 flex w-full items-center gap-1.5">
+        <span
+          aria-hidden="true"
+          className="h-1 w-1 rounded-full bg-sky-400 transition-transform duration-200 group-hover:scale-125"
+        />
+        <span
+          aria-hidden="true"
+          className="h-[1.5px] flex-1 rounded-full bg-gradient-to-r from-sky-400/90 via-emerald-400/80 to-emerald-400/30 transition-all duration-300 group-hover:from-sky-300 group-hover:to-amber-300"
+        />
+        <span className="font-display text-[8.5px] font-bold uppercase leading-none tracking-[0.62em] pl-[0.62em] text-slate-200 transition-colors duration-200 group-hover:text-amber-300">
+          LAB
+        </span>
+        <span
+          aria-hidden="true"
+          className="h-[1.5px] flex-1 rounded-full bg-gradient-to-r from-amber-400/30 via-amber-400/85 to-orange-400/95 transition-all duration-300 group-hover:from-sky-300 group-hover:to-amber-300"
+        />
+        <span
+          aria-hidden="true"
+          className="h-1 w-1 rounded-full bg-amber-400 transition-transform duration-200 group-hover:scale-125"
+        />
+      </div>
+    </div>
   );
 }
 
@@ -92,19 +121,22 @@ export default function Navbar({
   return (
     <header className="sticky top-0 z-40 border-b border-sky-400/15 bg-[#091122]/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Isometric Prism / Bridge-Arch NK Monogram + Clean Wordmark */}
+        {/* Zone 1: Interactive Architectural ENK LAB Logo */}
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             onNavigate('home');
           }}
-          className="inline-flex items-center gap-3 whitespace-nowrap shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          aria-label="ENK LAB — Engr. Nadar Khan"
+          className="group relative inline-flex items-center rounded-xl px-1.5 py-1 whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
         >
-          <ArchitecturalMonogram className="h-9 w-9 shrink-0" />
-          <span className="font-display text-sm sm:text-base font-bold tracking-[0.08em] text-white">
-            ENGR. NADIR KHAN
-          </span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-1 rounded-xl bg-gradient-to-r from-sky-500/0 via-emerald-500/0 to-amber-500/0 blur-md transition-all duration-300 group-hover:from-sky-500/20 group-hover:via-emerald-500/15 group-hover:to-amber-500/20"
+          />
+          <ArchitecturalMonogram className="relative w-[98px] sm:w-[106px]" />
+          <span className="sr-only">ENK LAB</span>
         </a>
 
         {/* Zone 2: Clean Top Navigation Tabs */}
