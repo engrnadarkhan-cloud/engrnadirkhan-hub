@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
 import {
+  INTERACTIVE_PORTFOLIO_URL,
   PORTFOLIO_PROJECTS,
   PortfolioCategory,
   PortfolioProject,
@@ -11,7 +12,6 @@ import {
 interface PortfolioSectionProps {
   activeCategory: PortfolioCategory;
   onCategoryChange: (category: PortfolioCategory) => void;
-  onOpenInteractivePortfolio: () => void;
 }
 
 const CATEGORY_TABS: { key: PortfolioCategory; label: string }[] = [
@@ -115,7 +115,6 @@ function PortfolioCard({ project }: { project: PortfolioProject }) {
 export default function PortfolioSection({
   activeCategory,
   onCategoryChange,
-  onOpenInteractivePortfolio,
 }: PortfolioSectionProps) {
   const visibleProjects = filterPortfolioByCategory(PORTFOLIO_PROJECTS, activeCategory);
   const counts = countPortfolioByCategory(PORTFOLIO_PROJECTS);
@@ -123,7 +122,7 @@ export default function PortfolioSection({
   return (
     <section
       id="portfolio"
-      className="bg-white border-b border-slate-200 py-16 sm:py-20"
+      className="scroll-mt-16 bg-white border-b border-slate-200 py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="space-y-5 mb-10">
@@ -138,8 +137,9 @@ export default function PortfolioSection({
             </div>
 
             <a
-              href="#portfolio"
-              onClick={onOpenInteractivePortfolio}
+              href={INTERACTIVE_PORTFOLIO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 self-start sm:self-auto rounded-xl bg-gradient-to-r from-[#0F172A] to-blue-900 px-5 py-2.5 text-xs font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-900 hover:to-blue-800 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
             >
               <span>Open Full Interactive Portfolio</span>

@@ -64,6 +64,7 @@ export const PORTFOLIO_CONTROLS_IMAGE_PATH =
   '/src/assets/images/bento_civil_construction_1797159672264.jpg';
 export const PORTFOLIO_BLUEPRINT_IMAGE_PATH =
   '/src/assets/images/bento_structural_blueprint_1797159672572.jpg';
+export const INTERACTIVE_PORTFOLIO_URL = 'https://nadar-khan-portfolio.vercel.app';
 
 export const HERO_CREDENTIALS = [
   { label: 'PEC Registered', value: 'Civil Engineer', tone: 'emerald' },

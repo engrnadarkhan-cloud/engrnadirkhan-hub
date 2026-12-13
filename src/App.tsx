@@ -36,15 +36,6 @@ export default function App() {
     }
   }, []);
 
-  const handleOpenInteractivePortfolio = useCallback(() => {
-    setPortfolioCategory('all');
-    setActiveSection('portfolio');
-    setToastMessage({
-      title: 'Portfolio Ready',
-      detail: 'All project tracks displayed below',
-    });
-  }, []);
-
   const handleAuthenticated = useCallback((user: DemoUser) => {
     setCurrentUser(user);
     setToastMessage({
@@ -94,7 +85,6 @@ export default function App() {
         <PortfolioSection
           activeCategory={portfolioCategory}
           onCategoryChange={setPortfolioCategory}
-          onOpenInteractivePortfolio={handleOpenInteractivePortfolio}
         />
       </main>
 

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   AI_TOOL_PLACEHOLDER_SLOTS,
   CORE_SERVICES,
+  INTERACTIVE_PORTFOLIO_URL,
   PORTFOLIO_PROJECTS,
   PROFILE_IMAGE_PATH,
   countPortfolioByCategory,
@@ -32,6 +33,7 @@ test('CORE_SERVICES has 4 cards, AI placeholder has modular slots, and removed t
   assert.equal(CORE_SERVICES.length, 4);
   assert.equal(AI_TOOL_PLACEHOLDER_SLOTS.length, 3);
   assert.equal(PROFILE_IMAGE_PATH, '/assets/aistudio/1772925336733_1__97a3410b.png');
+  assert.equal(INTERACTIVE_PORTFOLIO_URL, 'https://nadar-khan-portfolio.vercel.app');
 
   const serialized = JSON.stringify({
     CORE_SERVICES,
